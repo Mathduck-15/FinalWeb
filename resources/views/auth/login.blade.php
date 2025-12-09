@@ -2,8 +2,19 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+
+    <form method="POST" >
+        @csrf
+        <div>
+            <a href="/login/worker">
+                are you worker
+            </a>
+        </div>
+    </form>
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
+
 
         <!-- Email Address -->
         <div>
