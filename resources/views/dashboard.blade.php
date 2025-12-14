@@ -1,162 +1,249 @@
+
 @extends('layouts.app')
 
 @section('header')
-    <div class="flex items-center space-x-4">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Offers') }}
-        </h2>
-        <form class="flex items-center max-w-md">
-            <input 
-                type="text" 
-                name="query" 
-                placeholder="Search ..." 
-                class="w-full border border-gray-300 rounded-lg text-sm focus:ring focus:ring-blue-300 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
-            />
-            <button 
-                type="submit" 
-                class="ml-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 focus:ring focus:ring-blue-300 focus:outline-none"
-            >
-                Search
-            </button>
-        </form>
-    </div>
-@endsection
-
-@section('content')
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    {{ __("Welcome back") }}
+    <div class="relative overflow-hidden bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-700">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+                    Find Your Perfect 
+                    <span class="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+                        Service Professional
+                    </span>
+                </h1>
+                <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-200">
+                    Connect with verified professionals for all your home service needs. Quick, reliable, and affordable solutions at your doorstep.
+                </p>
+                <div class="mt-10 flex items-center justify-center gap-x-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2 text-white">
+                            <svg class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Verified Professionals</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-white">
+                            <svg class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-sm font-medium">24/7 Support</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-white">
+                            <svg class="h-6 w-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-sm font-medium">Quality Guaranteed</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-gray-900"></div>
     </div>
-    
-    <section class="bg-gray-50 py-8 antialiased dark:bg-gray-900 md:py-1">
-        <div class="mx-auto max-w-screen-xl px-4 2xl:px-0">
-            <!-- Heading & Filters -->
-            <div class="mb-4 items-end justify-between space-y-4 sm:flex sm:space-y-0 md:mb-8">
-                <div>
-                    <nav class="flex" aria-label="Breadcrumb">
-                        <ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
-                            <li class="inline-flex items-center">
-                                <a href="#" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary-600 dark:text-gray-400 dark:hover:text-white">
-                                    <svg class="me-2.5 h-3 w-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z" />
-                                    </svg>
-                                    Home
-                                </a>
-                            </li>
-                        </ol>
-                    </nav>
-                    <h2 class="mt-3 text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">Services</h2>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <button data-modal-toggle="filterModal" data-modal-target="filterModal" type="button" class="flex w-full items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:outline-none focus:ring-4 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-700 sm:w-auto">
-                        <svg class="-ms-0.5 me-2 h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M18.796 4H5.204a1 1 0 0 0-.753 1.659l5.302 6.058a1 1 0 0 1 .247.659v4.874a.5.5 0 0 0 .2.4l3 2.25a.5.5 0 0 0 .8-.4v-7.124a1 1 0 0 1 .247-.659l5.302-6.059c.566-.646.106-1.658-.753-1.658Z" />
-                        </svg>
-                        Filters
-                        <svg class="-me-0.5 ms-2 h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <button id="sortDropdownButton1" data-dropdown-toggle="dropdownSort1" type="button" class="flex w-full items-center justify-center rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:outline-none focus:ring-4 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white dark:focus:ring-gray-700 sm:w-auto">
-                        <svg class="-ms-0.5 me-2 h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M7 4l3 3M7 4 4 7m9-3h6l-6 6h6m-6.5 10 3.5-7 3.5 7M14 18h4" />
-                        </svg>
-                        Sort
-                        <svg class="-me-0.5 ms-2 h-4 w-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div id="dropdownSort1" class="z-50 hidden w-40 divide-y divide-gray-100 rounded-lg bg-white shadow dark:bg-gray-700" data-popper-placement="bottom">
-                        <ul class="p-2 text-left text-sm font-medium text-gray-500 dark:text-gray-400" aria-labelledby="sortDropdownButton">
-                            <li>
-                                <a href="#" class="group inline-flex w-full items-center rounded-md px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"> The most popular </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group inline-flex w-full items-center rounded-md px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"> Newest </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group inline-flex w-full items-center rounded-md px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"> Increasing price </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group inline-flex w-full items-center rounded-md px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"> Decreasing price </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group inline-flex w-full items-center rounded-md px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"> No. reviews </a>
-                            </li>
-                            <li>
-                                <a href="#" class="group inline-flex w-full items-center rounded-md px-3 py-2 text-sm text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-600 dark:hover:text-white"> Discount % </a>
-                            </li>
-                        </ul>
+@endsection
+
+
+@section('content')
+    <!-- Services Section -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+                    Choose Your Service
+                </h2>
+                <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">
+                    Professional services delivered right to your doorstep
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <div class="flex space-x-2">
+                        <div class="h-2 w-8 bg-blue-500 rounded-full animate-pulse"></div>
+                        <div class="h-2 w-6 bg-purple-500 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+                        <div class="h-2 w-8 bg-indigo-500 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
                     </div>
                 </div>
             </div>
             
-            <div class="mb-4 grid gap-4 sm:grid-cols-2 md:mb-8 lg:grid-cols-3 xl:grid-cols-4">
-                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                    <a href="#">
-                        <img src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/cards/office-long-2.png" class="mb-4 h-48 w-full rounded-lg object-cover" alt="Office image" />
-                    </a>
-                    <h3 class="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
-                        <a href="#">Electrician</a>
-                    </h3>
-                    <p class="mb-4 text-gray-500 dark:text-gray-400">Professional electrical services for your home and office.</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xl font-bold text-primary-600 dark:text-primary-500">$19.00</span>
-                        <form action="{{ route('dashboard.appointment') }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="service" value="Electrician">
-                            <button class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">
-                                Create an Appointment
-                            </button>
-                        </form>
+            <!-- Services Grid -->
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Electrician Service -->
+                <div class="group relative overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-gray-100 dark:border-gray-700">
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                    
+                    <div class="relative p-8">
+                        <!-- Service Icon -->
+                        <div class="flex items-center justify-center w-16 h-16 mb-6 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        
+                        <!-- Service Content -->
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                            Electrician Services
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                            Professional electrical repairs, installations, and maintenance. Licensed electricians ready to handle any electrical issue safely and efficiently.
+                        </p>
+                        
+                        <!-- Features List -->
+                        <ul class="space-y-2 mb-8">
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Electrical repairs & installations
+                            </li>
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Safety inspections & testing
+                            </li>
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                24/7 emergency services
+                            </li>
+                        </ul>
+                        
+                        <!-- Price & Action -->
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$99</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">starting from</span>
+                            </div>
+                            <form action="{{ route('dashboard.appointment') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="service" value="Electrician">
+                                <button class="px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-semibold rounded-xl hover:from-yellow-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl">
+                                    Book Now
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
 
-                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                    <a href="#">
-                        <img src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/cards/office-long-2.png" class="mb-4 h-48 w-full rounded-lg object-cover" alt="Office image" />
-                    </a>
-                    <h3 class="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
-                        <a href="#">Plumber</a>
-                    </h3>
-                    <p class="mb-4 text-gray-500 dark:text-gray-400">Expert plumbing solutions for all your needs.</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xl font-bold text-primary-600 dark:text-primary-500">$19.00</span>
-                        <form action="{{ route('dashboard.appointment') }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="service" value="Plumber">
-                            <button class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">
-                                Create an Appointment
-                            </button>
-                        </form>
+                <!-- Plumber Service -->
+                <div class="group relative overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-gray-100 dark:border-gray-700">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-400 via-cyan-500 to-teal-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                    
+                    <div class="relative p-8">
+                        <!-- Service Icon -->
+                        <div class="flex items-center justify-center w-16 h-16 mb-6 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                            </svg>
+                        </div>
+                        
+                        <!-- Service Content -->
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Plumbing Services
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                            Expert plumbing solutions for leaks, clogs, installations, and repairs. Licensed plumbers available for residential and commercial needs.
+                        </p>
+                        
+                        <!-- Features List -->
+                        <ul class="space-y-2 mb-8">
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Leak detection & repair
+                            </li>
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Drain cleaning & unclogging
+                            </li>
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Fixture installations
+                            </li>
+                        </ul>
+                        
+                        <!-- Price & Action -->
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$89</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">starting from</span>
+                            </div>
+                            <form action="{{ route('dashboard.appointment') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="service" value="Plumber">
+                                <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-cyan-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl">
+                                    Book Now
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
 
-                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                    <a href="#">
-                        <img src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/cards/office-long-2.png" class="mb-4 h-48 w-full rounded-lg object-cover" alt="Office image" />
-                    </a>
-                    <h3 class="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
-                        <a href="#">Technician</a>
-                    </h3>
-                    <p class="mb-4 text-gray-500 dark:text-gray-400">Professional technical support and maintenance services.</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xl font-bold text-primary-600 dark:text-primary-500">$19.00</span>
-                        <form action="{{ route('dashboard.appointment') }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="service" value="Technician">
-                            <button class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">
-                                Create an Appointment
-                            </button>
-                        </form>
+                <!-- Technician Service -->
+                <div class="group relative overflow-hidden rounded-2xl bg-white dark:bg-gray-800 shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-gray-100 dark:border-gray-700 md:col-span-2 lg:col-span-1">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-400 via-emerald-500 to-teal-600 opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                    
+                    <div class="relative p-8">
+                        <!-- Service Icon -->
+                        <div class="flex items-center justify-center w-16 h-16 mb-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        
+                        <!-- Service Content -->
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+                            General Technician
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                            Skilled technicians for appliance repair, HVAC maintenance, and general home repairs. Versatile professionals ready to handle various technical issues.
+                        </p>
+                        
+                        <!-- Features List -->
+                        <ul class="space-y-2 mb-8">
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                Appliance repair & maintenance
+                            </li>
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                HVAC systems & maintenance
+                            </li>
+                            <li class="flex items-center text-sm text-gray-600 dark:text-gray-300">
+                                <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                                General home repairs
+                            </li>
+                        </ul>
+                        
+                        <!-- Price & Action -->
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$79</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">starting from</span>
+                            </div>
+                            <form action="{{ route('dashboard.appointment') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="service" value="Technician">
+                                <button class="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-semibold rounded-xl hover:from-green-600 hover:to-emerald-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl">
+                                    Book Now
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>

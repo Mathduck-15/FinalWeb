@@ -20,8 +20,12 @@ return new class extends Migration
             $table->string('specific');
             $table->string('assigned');
             $table->timestamps();
+
+
+            // que orig 2025_12_11_183234_que
+            //job orig 2025_12_11_180952_job_progression
         
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+           $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('address_id')->references('id')->on('address')->onDelete('cascade');
         });
         //

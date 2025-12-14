@@ -67,3 +67,9 @@ Route::middleware('auth')->group(function () {
 Route::get("/login/worker", function(){
   return view('Worker/LoginWorker');
 });
+
+
+
+Route::get('/admin', function () {
+    return view('admin.dashboard'); // your admin dashboard view
+})->middleware(['auth', 'is_admin'])->name('admin.dashboard');

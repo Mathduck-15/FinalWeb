@@ -21,13 +21,18 @@ class ProfileController extends Controller
         ]);
     }
 
+
     /**
      * Update the user's profile information.
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $validatedData = $request->validated();
+        
+        // Update user with all validated data
+        $request->user()->fill($validatedData);
 
+        // Handle email verification if email changed
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
         }

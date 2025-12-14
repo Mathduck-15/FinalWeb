@@ -17,10 +17,12 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+
     protected $fillable = [
         'name',
         'email',
         'password',
+        'phone',
         'addressID',
         'role',
     ];
@@ -40,11 +42,22 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function assignedAppointments()
+    {
+        return $this->hasMany(Appointment::class, 'assigned_technician_id');
+    }
+
+    public function workerProfile()
+    {
+        return $this->hasOne(WorkerProfile::class);
     }
 }
