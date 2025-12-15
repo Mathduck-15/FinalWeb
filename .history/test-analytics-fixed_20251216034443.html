@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Worker Analytics Test - Fixed</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 20px;
+                background: #f5f5f5;
+            }
+            .chart-container {
+                position: relative;
+                height: 400px;
+                margin: 20px 0;
+                max-width: 600px;
+            }
+            .chart-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            .chart-card {
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 20px;
+                background: white;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #333;
+                text-align: center;
+            }
+            .debug-info {
+                background: #e8f4f8;
+                padding: 15px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+                font-family: monospace;
+                font-size: 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>🔧 Worker Analytics Charts Test - FIXED VERSION</h1>
+
+        <div class="debug-info" id="debugInfo">
+            <strong>Debug Information:</strong><br />
+            <span id="debugContent">Loading...</span>
+        </div>
+
+        <div class="chart-grid">
+            <div class="chart-card">
+                <h3>Worker Completion Rates</h3>
+                <div class="chart-container">
+                    <canvas id="completionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Revenue by Worker</h3>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Appointments Status</h3>
+                <div class="chart-container">
+                    <canvas id="appointmentChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Use the actual data from the database that we found
+            window.workerAnalyticsData = {
+                workerNames: [
+                    "Jane Plumber",
+                    "Bob Electrician",
+                    "Alice Technician",
+                ],
+                completionRates: [0, 100, 0],
+                totalRevenues: [0, 19, 0],
+            };
+
+            window.appointmentAnalyticsData = {
+                labels: ["Completed", "Pending"],
+                data: [1, 0], // Based on the data we found: 1 completed, 0 pending
+            };
+
+            // Update debug info
+            document.getElementById("debugContent").innerHTML = `
+            Worker Names: ${JSON.stringify(
+                window.workerAnalyticsData.workerNames
+            )}<br>
+            Completion Rates: ${JSON.stringify(
+                window.workerAnalyticsData.completionRates
+            )}<br>
+            Total Revenues: ${JSON.stringify(
+                window.workerAnalyticsData.totalRevenues
+            )}<br>
+            Appointment Data: ${JSON.stringify(
+                window.appointmentAnalyticsData
+            )}<br>
+            Chart.js Loaded: ${typeof Chart !== "undefined"}<br>
+            Completion Chart Element: ${
+                document.getElementById("completionChart")
+                    ? "Found"
+                    : "Not Found"
+            }<br>
+            Revenue Chart Element: ${
+                document.getElementById("revenueChart") ? "Found" : "Not Found"
+            }<br>
+            Appointment Chart Element: ${
+                document.getElementById("appointmentChart")
+                    ? "Found"
+                    : "Not Found"
+            }
+        `;
+
+            console.log("✅ Test data loaded successfully");
+            console.log("Worker Analytics Data:", window.workerAnalyticsData);
+            console.log(
+                "Appointment Analytics Data:",
+                window.appointmentAnalyticsData
+            );
+        </script>
+
+        <!-- Include the worker analytics script directly -->
+        <script>
+            // Copy the worker analytics code here for testing
+            (function () {
+                "use strict";
+
+                function getWorkerData() {
+                    var data = window.workerAnalyticsData || {};
+                    console.log("Getting worker data:", data);
+                    return {
+                        workerNames: Array.isArray(data.workerNames)
+                            ? data.workerNames
+                            : [],
+                        completionRates: Array.isArray(data.completionRates)
+                            ? data.completionRates
+                            : [],
+                        totalRevenues: Array.isArray(data.totalRevenues)
+                            ? data.totalRevenues
+                            : [],
+                    };
+                }
+
+                function getAppointmentData() {
+                    var data = window.appointmentAnalyticsData || {};
+                    console.log("Getting appointment data:", data);
+                    return {
+                        labels: Array.isArray(data.labels) ? data.labels : [],
+                        data: Array.isArray(data.data) ? data.data : [],
+                    };
+                }
+
+                function generateColors(completionRates) {
+                    var colors = [];
+                    var borderColors = [];
+                    if (
+                        !Array.isArray(completionRates) ||
+                        completionRates.length === 0
+                    ) {
+                        return {
+                            colors: ["#6b7280"],
+                            borderColors: ["#4b5563"],
+                        };
+                    }
+                    for (var i = 0; i < completionRates.length; i++) {
+                        var rate = completionRates[i] || 0;
+                        if (rate >= 90) {
+                            colors.push("#10b981");
+                            borderColors.push("#059669");
+                        } else if (rate >= 75) {
+                            colors.push("#3b82f6");
+                            borderColors.push("#2563eb");
+                        } else if (rate >= 60) {
+                            colors.push("#f59e0b");
+                            borderColors.push("#d97706");
+                        } else {
+                            colors.push("#ef4444");
+                            borderColors.push("#dc2626");
+                        }
+                    }
+                    return { colors: colors, borderColors: borderColors };
+                }
+
+                function initCharts() {
+                    var completionCtx =
+                        document.getElementById("completionChart");
+                    var revenueCtx = document.getElementById("revenueChart");
+                    var appointmentCtx =
+                        document.getElementById("appointmentChart");
+
+                    if (typeof Chart === "undefined") {
+                        console.error("❌ Chart.js library not loaded");
+                        return;
+                    }
+
+                    var workerData = getWorkerData();
+                    var appointmentData = getAppointmentData();
+
+                    console.log("📊 Initializing charts with data:", {
+                        workerData,
+                        appointmentData,
+                    });
+
+                    if (workerData.workerNames.length === 0) {
+                        console.warn("⚠️ No worker data available");
+                        return;
+                    }
+
+                    var colorScheme = generateColors(
+                        workerData.completionRates
+                    );
+
+                    // Completion Rate Chart
+                    if (completionCtx) {
+                        console.log("📈 Creating completion rate chart...");
+                        new Chart(completionCtx.getContext("2d"), {
+                            type: "bar",
+                            data: {
+                                labels: workerData.workerNames,
+                                datasets: [
+                                    {
+                                        label: "Completion Rate (%)",
+                                        data: workerData.completionRates,
+                                        backgroundColor: colorScheme.colors,
+                                        borderColor: colorScheme.borderColors,
+                                        borderWidth: 2,
+                                        borderRadius: 4,
+                                        borderSkipped: false,
+                                    },
+                                ],
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function (context) {
+                                                return (
+                                                    "Completion Rate: " +
+                                                    (context.parsed.y || 0) +
+                                                    "%"
+                                                );
+                                            },
+                                        },
+                                    },
+                                },
+                                scales: {
+                                    y: { beginAtZero: true, max: 100 },
+                                },
+                            },
+                        });
+                        console.log("✅ Completion rate chart created");
+                    }
+
+                    // Revenue Chart
+                    if (revenueCtx) {
+                        console.log("💰 Creating revenue chart...");
+                        var revenueColors = [
+                            "#3b82f6",
+                            "#10b981",
+                            "#f59e0b",
+                            "#ef4444",
+                            "#8b5cf6",
+                            "#06b6d4",
+                        ];
+                        new Chart(revenueCtx.getContext("2d"), {
+                            type: "doughnut",
+                            data: {
+                                labels: workerData.workerNames,
+                                datasets: [
+                                    {
+                                        data: workerData.totalRevenues,
+                                        backgroundColor: revenueColors.slice(
+                                            0,
+                                            workerData.workerNames.length
+                                        ),
+                                        borderWidth: 0,
+                                        hoverBorderWidth: 3,
+                                        hoverBorderColor: "#ffffff",
+                                    },
+                                ],
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { position: "bottom" },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function (context) {
+                                                var value = context.parsed || 0;
+                                                return (
+                                                    context.label +
+                                                    ": $" +
+                                                    value.toLocaleString()
+                                                );
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        });
+                        console.log("✅ Revenue chart created");
+                    }
+
+                    // Appointment Chart
+                    if (appointmentCtx && appointmentData.labels.length > 0) {
+                        console.log("📅 Creating appointment chart...");
+                        new Chart(appointmentCtx.getContext("2d"), {
+                            type: "doughnut",
+                            data: {
+                                labels: appointmentData.labels,
+                                datasets: [
+                                    {
+                                        data: appointmentData.data,
+                                        backgroundColor: ["#10b981", "#f59e0b"],
+                                        borderWidth: 0,
+                                        hoverBorderWidth: 3,
+                                        hoverBorderColor: "#ffffff",
+                                    },
+                                ],
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: { position: "bottom" },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function (context) {
+                                                return (
+                                                    context.label +
+                                                    ": " +
+                                                    context.parsed
+                                                );
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        });
+                        console.log("✅ Appointment chart created");
+                    }
+
+                    console.log("🎉 All charts initialized successfully!");
+                    document.getElementById("debugContent").innerHTML +=
+                        '<br><strong style="color: green;">✅ Charts created successfully!</strong>';
+                }
+
+                // Initialize when DOM is ready
+                if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", initCharts);
+                } else {
+                    initCharts();
+                }
+            })();
+        </script>
+    </body>
+</html>

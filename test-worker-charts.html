@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Worker Charts Test</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 20px;
+            }
+            .chart-container {
+                position: relative;
+                height: 400px;
+                margin: 20px 0;
+                max-width: 600px;
+            }
+            .chart-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            .chart-card {
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 20px;
+                background: #f9f9f9;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Worker Analytics Charts Test</h1>
+
+        <div class="chart-grid">
+            <div class="chart-card">
+                <h3>Worker Completion Rates</h3>
+                <div class="chart-container">
+                    <canvas id="completionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Revenue by Worker</h3>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Appointments Status</h3>
+                <div class="chart-container">
+                    <canvas id="appointmentChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Simulate the data that would be passed from Laravel
+            window.workerAnalyticsData = {
+                workerNames: [
+                    "John Doe",
+                    "Jane Smith",
+                    "Bob Johnson",
+                    "Alice Brown",
+                ],
+                completionRates: [95, 87, 78, 92],
+                totalRevenues: [15000, 12300, 8900, 16700],
+            };
+
+            window.appointmentAnalyticsData = {
+                labels: ["Completed", "Pending"],
+                data: [45, 12],
+            };
+
+            console.log("Test data loaded:", window.workerAnalyticsData);
+            console.log(
+                "Appointment data loaded:",
+                window.appointmentAnalyticsData
+            );
+        </script>
+
+        <script src="resources/js/worker-analytics.js"></script>
+    </body>
+</html>

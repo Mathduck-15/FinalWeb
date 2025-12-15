@@ -109,11 +109,11 @@ class AuthController extends Controller
         $recentJobsQuery = \App\Models\Appointment::with('serviceType')
             ->where('assigned_technician_id', $user->id);
             
+
         if ($searchQuery) {
             $recentJobsQuery->where(function($q) use ($searchQuery) {
                 $q->where('contact_name', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('contact_phone', 'LIKE', "%{$searchQuery}%")
-                  ->orWhere('contact_email', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('tracking_code', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('city', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('country', 'LIKE', "%{$searchQuery}%")

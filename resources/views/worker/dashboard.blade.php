@@ -1,51 +1,15 @@
 @extends('layouts.app')
+      <!-- Stats Cards -->
 
-@section('styles')
-<style>
-.search-container {
-    position: relative;
-}
-.search-results {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-top: none;
-    border-radius: 0 0 0.375rem 0.375rem;
-    max-height: 300px;
-    overflow-y: auto;
-    z-index: 50;
-    display: none;
-}
-.search-result-item {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid #f3f4f6;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-.search-result-item:hover {
-    background-color: #f9fafb;
-}
-.search-result-item:last-child {
-    border-bottom: none;
-}
-.search-highlight {
-    background-color: #fef3c7;
-    font-weight: 600;
-}
-</style>
-@endsection
 
 @section('content')
-<div class="py-8">
+<div class="py-8 mt-5">
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
         <!-- Header -->
-        <div class="mb-8">
+        <div class="mb-3">
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Technician Dashboard</h2>
+                    <h2 class="text-2xl font-semibold text-gray-900 dark:text-white">Technicians Dashboard</h2>
                     <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Manage your assigned jobs and service reports</p>
                 </div>
                 <div class="flex space-x-4">
@@ -225,6 +189,8 @@
                     </div>
                 @endif
             </div>
+
+
         </div>
     </div>
 </div>
@@ -316,3 +282,5 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endsection
+
+

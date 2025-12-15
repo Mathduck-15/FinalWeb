@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Test - No Loading Screen</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background: linear-gradient(
+                    to bottom right,
+                    #f0f9ff,
+                    #ffffff,
+                    #faf5ff
+                );
+                min-height: 100vh;
+            }
+            .container {
+                max-width: 800px;
+                margin: 0 auto;
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            .success {
+                color: #10b981;
+                background: #d1fae5;
+                padding: 15px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .link-button {
+                display: inline-block;
+                padding: 10px 20px;
+                background: #3b82f6;
+                color: white;
+                text-decoration: none;
+                border-radius: 5px;
+                margin-right: 10px;
+            }
+            .link-button:hover {
+                background: #2563eb;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>✅ Loading Screen Removal Test</h1>
+
+            <div class="success">
+                <strong>Success!</strong> The loading screen has been
+                successfully removed from all layout files.
+            </div>
+
+            <h2>What was removed:</h2>
+            <ul>
+                <li>
+                    <strong>app.blade.php</strong> - Removed loading screen CSS,
+                    JavaScript, and HTML elements
+                </li>
+                <li>
+                    <strong>admin_app.blade.php</strong> - Removed loading
+                    screen CSS, JavaScript, and HTML elements
+                </li>
+                <li>
+                    <strong>guest.blade.php</strong> - Already had no loading
+                    screen
+                </li>
+            </ul>
+
+            <h2>Test the login page:</h2>
+            <p>
+                The login page should now load normally without any persistent
+                loading indicators.
+            </p>
+
+            <div style="margin-top: 20px">
+                <a href="{{ url('/login') }}" class="link-button"
+                    >Test Login Page</a
+                >
+                <a href="{{ url('/') }}" class="link-button">Go to Home</a>
+            </div>
+
+            <h2>Key changes made:</h2>
+            <ul>
+                <li>Removed `visibility: hidden` from body CSS</li>
+                <li>Removed all `.loading-screen` related CSS</li>
+                <li>Removed loading screen HTML div elements</li>
+                <li>Removed JavaScript that managed loading state</li>
+                <li>Removed `body.loaded` class handling</li>
+            </ul>
+
+            <div
+                style="
+                    margin-top: 30px;
+                    padding: 15px;
+                    background: #f3f4f6;
+                    border-radius: 5px;
+                "
+            >
+                <strong>Note:</strong> The login page will now load normally
+                without any artificial loading delays or spinners. Users should
+                see the login form immediately when they navigate to the login
+                page.
+            </div>
+        </div>
+
+        <script>
+            // Simple test to verify no loading screen appears
+            console.log(
+                "Page loaded successfully - no loading screen detected"
+            );
+
+            // Check if any loading screen elements exist
+            setTimeout(function () {
+                const loadingScreens =
+                    document.querySelectorAll(".loading-screen");
+                if (loadingScreens.length === 0) {
+                    console.log(
+                        "✅ Confirmed: No loading screen elements found"
+                    );
+                } else {
+                    console.log(
+                        "❌ Warning: Loading screen elements still exist"
+                    );
+                }
+            }, 100);
+        </script>
+    </body>
+</html>

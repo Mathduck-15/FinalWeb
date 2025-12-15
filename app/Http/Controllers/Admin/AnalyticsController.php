@@ -13,6 +13,8 @@ use Carbon\Carbon;
 
 class AnalyticsController extends Controller
 {
+    
+
     public function dashboard(Request $request)
     {
         // Date range filtering
@@ -21,14 +23,15 @@ class AnalyticsController extends Controller
 
 
 
+
         // Basic statistics
         $stats = [
             'total_users' => User::count(),
             'total_appointments' => Appointment::whereBetween('created_at', [$startDate, $endDate])->count(),
             'completed_appointments' => Appointment::whereBetween('created_at', [$startDate, $endDate])
-                ->where('status', 'completed')->count(),
+                ->where('status', 'Completed')->count(),
             'pending_appointments' => Appointment::whereBetween('created_at', [$startDate, $endDate])
-                ->where('status', 'pending')->count(),
+                ->where('status', 'Assigned')->count(),
             'total_revenue' => ServiceReport::whereBetween('created_at', [$startDate, $endDate])
                 ->sum('cost'),
             'average_rating' => ServiceReport::whereBetween('created_at', [$startDate, $endDate])
@@ -57,6 +60,8 @@ class AnalyticsController extends Controller
         // Monthly appointment trends
         $monthlyAppointments = $this->getMonthlyAppointmentsData();
 
+
+
         return view('admin.analytics.dashboard', compact(
             'stats', 
             'revenueChart', 
@@ -79,7 +84,8 @@ class AnalyticsController extends Controller
             $appointments = Appointment::where('assigned_technician_id', $worker->id)
                 ->whereBetween('created_at', [$startDate, $endDate]);
             
-            $completedJobs = (clone $appointments)->where('status', 'completed')->count();
+
+            $completedJobs = (clone $appointments)->where('status', 'Completed')->count();
             $totalJobs = $appointments->count();
             $completionRate = $totalJobs > 0 ? round(($completedJobs / $totalJobs) * 100, 1) : 0;
             $totalRevenue = ServiceReport::where('technician_id', $worker->id)
@@ -100,7 +106,8 @@ class AnalyticsController extends Controller
             ];
         })->sortByDesc('total_revenue')->values();
 
-        return view('admin.analytics.workers', compact('workers', 'startDate', 'endDate'));
+
+        return view('admin.analytics.workers_fixed_clean', compact('workers', 'startDate', 'endDate'));
     }
 
     private function getRevenueTrendData()
@@ -135,9 +142,10 @@ class AnalyticsController extends Controller
             ->withCount(['assignedAppointments' => function ($query) use ($startDate, $endDate) {
                 $query->whereBetween('created_at', [$startDate, $endDate]);
             }])
+
             ->withCount(['assignedAppointments as completed_count' => function ($query) use ($startDate, $endDate) {
                 $query->whereBetween('created_at', [$startDate, $endDate])
-                    ->where('status', 'completed');
+                    ->where('status', 'Completed');
             }])
             ->get()
             ->map(function ($worker) {
@@ -156,9 +164,10 @@ class AnalyticsController extends Controller
             ->take(5);
     }
 
+
     private function getAppointmentStatusData($startDate, $endDate)
     {
-        $statuses = ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled'];
+        $statuses = ['Assigned', 'In Progress', 'Completed'];
         $data = [];
         
         foreach ($statuses as $status) {
@@ -166,9 +175,9 @@ class AnalyticsController extends Controller
                 ->where('status', $status)
                 ->count();
             $data[] = [
-                'status' => ucfirst(str_replace('_', ' ', $status)),
+                'status' => $status,
                 'count' => $count,
-                'color' => $this->getStatusColor($status)
+                'color' => $this->getStatusColor(strtolower(str_replace(' ', '_', $status)))
             ];
         }
         

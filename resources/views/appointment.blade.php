@@ -105,15 +105,18 @@
                     </div>
 
 
+
                     <!-- Enhanced CTA Button -->
                     <div class="mb-8">
-                        <a href="{{ route('booking.create', ['service' => $service]) }}" 
+                        
+                        <form action="{{ route('booking.create') }}" method="GET" 
                            class="inline-flex items-center justify-center w-full lg:w-auto px-8 py-4 text-base font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800">
+                            <input type="hidden" name="service" value="{{ $service }}">
                             <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
-                            Book Appointment
-                        </a>
+                            <button type="submit">Book Appointment</button>
+                        </form>
                     </div>
 
                     <!-- Enhanced Service Features -->

@@ -10,9 +10,14 @@ use App\Http\Controllers\Admin\AppointmentController as AdminAppointmentControll
 use App\Http\Controllers\Technician\JobController as TechnicianJobController;
 use App\Http\Middleware\IsAdmin;
 
+
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/appointment', function () {
+    return view('appointment');
+})->name('appointment');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -74,11 +79,13 @@ Route::post('/worker/login', [\App\Http\Controllers\Worker\AuthController::class
 Route::get('/worker/dashboard', [\App\Http\Controllers\Worker\AuthController::class, 'dashboard'])->middleware('auth')->name('worker.dashboard');
 
 
+
 // Technician job routes (protected by technician role)
 Route::middleware('auth')->group(function () {
     Route::get('/technician/jobs', [\App\Http\Controllers\Technician\JobController::class, 'index'])->name('technician.jobs.index');
     Route::get('/technician/jobs/{id}', [\App\Http\Controllers\Technician\JobController::class, 'show'])->name('technician.jobs.show');
     Route::post('/technician/jobs/{id}/report', [\App\Http\Controllers\Technician\JobController::class, 'storeReport'])->name('technician.jobs.storeReport');
+    Route::post('/technician/jobs/{id}/status', [\App\Http\Controllers\Technician\JobController::class, 'updateStatus'])->name('technician.jobs.status');
 });
 
 // Search routes

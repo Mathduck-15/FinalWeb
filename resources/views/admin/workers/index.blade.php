@@ -43,28 +43,19 @@
 
 
 
-
-
-
-
-
-
 <div class="p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
 
 
 
     <div class="max-w-5xl ml-auto">
-        <div class="flex justify-between items-center mb-4">
-            <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Workers</h1>
-            <a href="{{ route('admin.workers.create') }}" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-md">Add Worker</a>
-        </div>
+        
 
         @if(session('status'))
             <div class="mb-4 p-3 rounded bg-green-100 text-green-800">{{ session('status') }}</div>
         @endif
 
         <!-- Search and Filter Section -->
-        <div class="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+        <div class="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow p-4 mt-6">
             <form method="GET" class="flex flex-col sm:flex-row gap-4">
                 <div class="flex-1">
                     <div class="search-container relative">
@@ -91,6 +82,10 @@
                     @endif
                 </div>
             </form>
+        </div>
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Workerss</h1>
+            <a href="{{ route('admin.workers.create') }}" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-md">Add Worker</a>
         </div>
 
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
@@ -135,14 +130,14 @@
                             </td>
 
                             <td class="px-4 py-3 text-right">
-                                <div class="flex items-center justify-end space-x-2">
+                                <div class="flex items-center justify-end gap-2">
                                     @if($w->workerProfile)
                                         <a href="{{ route('admin.workers.edit', $w->id) }}" class="px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium whitespace-nowrap">Edit</a>
                                     @endif
-                                    <form class="inline-flex" method="POST" action="{{ route('admin.workers.destroy', $w->id) }}" onsubmit="return confirm('Delete this worker?')">
+                                    <form class="flex" method="POST" action="{{ route('admin.workers.destroy', $w->id) }}" onsubmit="return confirm('Delete this worker?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-sm font-medium whitespace-nowrap">Delete</button>
+                                        <button class="px-3 py-1.5 rounded bg-red-600 hover:bg-red-700 text-white text-sm font-medium whitespace-nowrap mt-4">Delete</button>
                                     </form>
                                 </div>
                             </td>

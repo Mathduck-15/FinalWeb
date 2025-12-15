@@ -131,8 +131,8 @@
         <!-- Header Section -->
         <div class="mb-8">
             <div class="text-center">
-                <h1 class="text-4xl font-bold gradient-text mb-4">
-                    <i class="fas fa-search-location mr-3"></i>Track Your Appointment
+                <h1 class="text-4xl font-bold gradient-text mb-4 text-white">
+                    <i class="fas fa-search-location mr-3 text-white pt-6"></i>Track Your Appointments
                 </h1>
                 <p class="text-gray-600 dark:text-gray-400 text-lg">Enter your tracking code to see real-time updates on your service appointment</p>
             </div>
@@ -246,7 +246,7 @@
                         <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4">
                             <p class="text-green-800 dark:text-green-200">
                                 <i class="fas fa-home mr-2"></i>
-                                {{ $appointment->address ?? 'Address not provided' }}
+                                {{ $appointment->address_line ?? 'Address not provided' }}
                                 @if($appointment->city)
                                     , {{ $appointment->city }}
                                 @endif

@@ -1,11 +1,14 @@
 <?php
 
+
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
+
 
 class User extends Authenticatable
 {
@@ -23,8 +26,8 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
-        'addressID',
         'role',
+        'profile_picture',
     ];
 
     /**
@@ -42,7 +45,6 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-
     protected function casts(): array
     {
         return [
@@ -59,5 +61,33 @@ class User extends Authenticatable
     public function workerProfile()
     {
         return $this->hasOne(WorkerProfile::class);
+    }
+
+
+
+    /**
+     * Get the profile picture URL
+     */
+    public function getProfilePictureUrlAttribute()
+    {
+        if ($this->profile_picture) {
+            $fullPath = storage_path('app/public/' . $this->profile_picture);
+            if (file_exists($fullPath)) {
+                return asset('storage/' . $this->profile_picture);
+            }
+        }
+        
+        // Return default avatar
+        return asset('images/default-avatar.png');
+    }
+
+
+    /**
+     * Get the profile picture path for storage
+     */
+    public function getProfilePicturePathAttribute()
+    {
+        // This method now just returns the stored path (which is already the full path relative to storage)
+        return $this->profile_picture;
     }
 }

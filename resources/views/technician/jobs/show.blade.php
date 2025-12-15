@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="py-8">
+<div class="py-8 ml-5">
     <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
         <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
             <div class="p-6">
@@ -111,14 +111,19 @@
                             @error('cost')<div class="text-red-600 text-sm">{{ $message }}</div>@enderror
                         </div>
 
+
                         <div class="flex space-x-4">
                             <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md">
                                 Submit Report & Mark Complete
                             </button>
                             @if($job->status === 'Assigned')
-                            <a href="#" onclick="updateStatus('In Progress')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md">
-                                Mark In Progress
-                            </a>
+                            <form action="{{ route('technician.jobs.status', $job->id) }}" method="POST" style="display: inline;">
+                                @csrf
+                                <input type="hidden" name="status" value="In Progress">
+                                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md" onclick="return confirm('Are you sure you want to mark this job as In Progress?')">
+                                    Mark In Progress
+                                </button>
+                            </form>
                             @endif
                         </div>
                     </form>
@@ -159,12 +164,6 @@
     </div>
 </div>
 
-<script>
-function updateStatus(status) {
-    if (confirm('Are you sure you want to update the status to ' + status + '?')) {
-        // This would require a separate endpoint for status updates
-        alert('Status update functionality would be implemented here');
-    }
-}
-</script>
+
+
 @endsection

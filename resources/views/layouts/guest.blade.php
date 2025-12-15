@@ -8,9 +8,28 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
+
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        
+
+
+        <!-- Critical CSS to prevent white flash -->
+        <style>
+            /* Normal body styling - no loading effects */
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                background: linear-gradient(to bottom right, #f0f9ff, #ffffff, #faf5ff);
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                min-height: 100vh;
+            }
+        </style>
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -76,12 +95,21 @@
             </div>
         </div>
 
+
+
+
         <script>
-            // Theme toggle functionality
+            // Theme initialization
+            document.addEventListener('DOMContentLoaded', function() {
+                initTheme();
+                
+                const themeToggle = document.getElementById('theme-toggle');
+                themeToggle?.addEventListener('click', toggleTheme);
+            });
+            
             function initTheme() {
                 const html = document.documentElement;
                 
-                // Check for saved theme preference or default to light mode
                 const savedTheme = localStorage.getItem('theme');
                 if (savedTheme) {
                     html.classList.toggle('dark', savedTheme === 'dark');
@@ -90,20 +118,11 @@
                 }
             }
 
-            // Toggle theme
             function toggleTheme() {
                 const html = document.documentElement;
                 const isDark = html.classList.toggle('dark');
                 localStorage.setItem('theme', isDark ? 'dark' : 'light');
             }
-
-            // Initialize on page load
-            document.addEventListener('DOMContentLoaded', function() {
-                initTheme();
-                
-                const themeToggle = document.getElementById('theme-toggle');
-                themeToggle?.addEventListener('click', toggleTheme);
-            });
         </script>
     </body>
 </html>

@@ -14,6 +14,7 @@ class ProfileUpdateRequest extends FormRequest
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
 
+
     public function rules(): array
     {
         return [
@@ -26,8 +27,16 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+
             'phone' => ['nullable', 'string', 'max:20'],
-            'addressID' => ['nullable', 'string', 'max:255'],
+
+
+            'profile_picture' => [
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,webp',
+                'max:5120' // 5MB for more flexibility
+            ],
         ];
     }
 }

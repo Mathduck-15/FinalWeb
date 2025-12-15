@@ -11,7 +11,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class WorkerController extends Controller
-{
+{   
+    
+    
 
 
     public function index(Request $request)

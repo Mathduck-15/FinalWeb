@@ -1,8 +1,9 @@
 
-<nav x-data="{ open: false }" class="bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 sticky top-0 z-50">
+
+<nav x-data="{ open: false }" class="bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border-b border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-blue-500/5 fixed top-0 left-0 right-0 z-50">
     <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 ">
+        <div class="flex justify-between items-center py-0">
             <div class="flex items-center space-x-8">
                 <!-- Logo/Brand -->
                 <div class="flex items-center">
@@ -41,8 +42,30 @@
             </div>
 
 
+
             <!-- User Menu & Auth Buttons -->
             <div class="flex items-center space-x-3">
+
+                <!-- Theme Toggle -->
+                <div class="relative flex items-center">
+                    <label for="theme-toggle" class="flex items-center cursor-pointer">
+                        <div class="relative">
+                            <input type="checkbox" id="theme-toggle" class="sr-only">
+                            <div class="block bg-gradient-to-r from-blue-500 to-purple-500 w-14 h-8 rounded-full shadow-inner transition-all duration-300 ease-in-out">
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full shadow-md transform transition-all duration-300 ease-in-out flex items-center justify-center">
+                                    <!-- Sun icon -->
+                                    <svg class="sun w-3 h-3 text-yellow-500 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                    <!-- Moon icon -->
+                                    <svg class="moon w-3 h-3 text-blue-600 transition-all duration-300 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                </div>
                 @auth
                     <!-- User Menu -->
                     <div class="relative" x-data="{ open: false }">
@@ -250,6 +273,8 @@
                 </a>
             </div>
         </div>
-        @endauth
+
+
+    @endauth
     </div>
 </nav>

@@ -16,7 +16,6 @@ class JobController extends Controller
         abort_unless(Auth::check() && Auth::user()->role === 'technician', 403);
     }
 
-
     public function index(Request $request)
     {
         $this->ensureTechnician();
@@ -31,7 +30,6 @@ class JobController extends Controller
             $jobs->where(function($q) use ($searchQuery) {
                 $q->where('contact_name', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('contact_phone', 'LIKE', "%{$searchQuery}%")
-                  ->orWhere('contact_email', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('tracking_code', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('city', 'LIKE', "%{$searchQuery}%")
                   ->orWhere('country', 'LIKE', "%{$searchQuery}%")
@@ -90,5 +88,26 @@ class JobController extends Controller
         ]);
 
         return redirect()->route('technician.jobs.show', $job->id)->with('status', 'Report submitted and job marked completed');
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $this->ensureTechnician();
+        $job = Appointment::where('assigned_technician_id', Auth::id())->findOrFail($id);
+
+        $validated = $request->validate([
+            'status' => 'required|in:Assigned,In Progress',
+        ]);
+
+        $job->status = $validated['status'];
+        $job->save();
+
+        AppointmentStatusHistory::create([
+            'appointment_id' => $job->id,
+            'status' => $validated['status'],
+            'changed_by' => Auth::id(),
+        ]);
+
+        return redirect()->route('technician.jobs.show', $job->id)->with('status', 'Job status updated to ' . $validated['status']);
     }
 }

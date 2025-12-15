@@ -15,7 +15,7 @@
         </div>
 
         <!-- Quick stats -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-blue-500">
                 <div class="text-sm text-gray-500 dark:text-gray-400">Total Users</div>
                 <div class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{{ number_format($stats['total_users']) }}</div>
@@ -29,7 +29,7 @@
                 </div>
             </div>
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-yellow-500">
-                <div class="text-sm text-gray-500 dark:text-gray-400">Pending Appointments</div>
+                <div class="text-sm text-gray-500 dark:text-gray-400">Pending </div>
                 <div class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{{ number_format($stats['pending_appointments']) }}</div>
                 <div class="mt-1 text-xs text-yellow-600">
                 </div>

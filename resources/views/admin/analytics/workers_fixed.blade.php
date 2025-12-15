@@ -184,7 +184,7 @@
                 }
             @endphp
             
-            <div class="worker-card {{ $performance }} rounded-lg shadow-lg overflow-hidden">
+            <div class="worker-card {{ $performance }} rounded-lg shadow-lg overflow-hidden ">
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center space-x-3">
                         <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
@@ -213,7 +213,7 @@
                 </div>
 
                 <!-- Stats Grid -->
-                <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="grid grid-cols-2 gap-4 text-sm ">
                     <div class="bg-white bg-opacity-20 rounded-lg p-3">
                         <div class="font-bold text-lg">{{ $workerData['completed_jobs'] }}</div>
                         <div class="opacity-80">Jobs Completed</div>

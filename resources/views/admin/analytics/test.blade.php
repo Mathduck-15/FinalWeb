@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytics Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         .chart-container {
             position: relative;
@@ -297,27 +297,31 @@
         </div>
     </div>
 
+
+
+
+
     <script>
         // Data from Laravel passed to JavaScript
         const revenueChartData = {
-            labels: {{ json_encode($revenueChart['labels'] ?? []) }},
-            data: {{ json_encode($revenueChart['data'] ?? []) }}
+            labels: @json($revenueChart['labels'] ?? []),
+            data: @json($revenueChart['data'] ?? [])
         };
         
         const serviceTypeChartData = {
-            labels: {{ json_encode($serviceTypeChart['labels'] ?? []) }},
-            data: {{ json_encode($serviceTypeChart['data'] ?? []) }}
+            labels: @json($serviceTypeChart['labels'] ?? []),
+            data: @json($serviceTypeChart['data'] ?? [])
         };
         
         const monthlyAppointmentsData = {
-            labels: {{ json_encode($monthlyAppointments['labels'] ?? []) }},
-            data: {{ json_encode($monthlyAppointments['data'] ?? []) }}
+            labels: @json($monthlyAppointments['labels'] ?? []),
+            data: @json($monthlyAppointments['data'] ?? [])
         };
         
         const statusData = {
-            labels: {{ json_encode(isset($statusData) ? collect($statusData)->pluck('status') : []) }},
-            data: {{ json_encode(isset($statusData) ? collect($statusData)->pluck('count') : []) }},
-            colors: {{ json_encode(isset($statusData) ? collect($statusData)->pluck('color') : []) }}
+            labels: @json(isset($statusData) ? collect($statusData)->pluck('status') : []),
+            data: @json(isset($statusData) ? collect($statusData)->pluck('count') : []),
+            colors: @json(isset($statusData) ? collect($statusData)->pluck('color') : [])
         };
 
         document.addEventListener('DOMContentLoaded', function() {

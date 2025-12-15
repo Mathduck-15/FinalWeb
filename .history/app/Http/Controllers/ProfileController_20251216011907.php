@@ -1,0 +1,232 @@
+<?php
+
+namespace App\Http\Controllers;
+
+
+
+use App\Http\Requests\ProfileUpdateRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+
+class ProfileController extends Controller
+{
+    /**
+     * Display the user's profile form.
+     */
+    public function edit(Request $request): View
+    {
+        return view('profile.edit', [
+            'user' => $request->user(),
+        ]);
+    }
+
+
+
+
+    /**
+     * Update the user's profile information.
+     */
+    public function update(ProfileUpdateRequest $request): RedirectResponse
+    {
+        $validatedData = $request->validated();
+        
+        // Handle profile picture upload with proper validation
+        if ($request->hasFile('profile_picture') && $request->file('profile_picture')->isValid()) {
+            try {
+                $validatedData = $this->handleProfilePictureUpload($request, $validatedData);
+            } catch (\Exception $e) {
+                return Redirect::back()
+                    ->withErrors(['profile_picture' => 'Failed to upload profile picture: ' . $e->getMessage()])
+                    ->withInput();
+            }
+        }
+        
+
+        // Handle remove profile picture checkbox
+        if ($request->has('remove_profile_picture') && $request->boolean('remove_profile_picture')) {
+            $user = $request->user();
+            if ($user->profile_picture) {
+                $this->deleteOldProfilePicture($user->profile_picture, $user->id);
+                $validatedData['profile_picture'] = null;
+            }
+        }
+        
+        // Update user with all validated data
+        $request->user()->fill($validatedData);
+
+        // Handle email verification if email changed
+        if ($request->user()->isDirty('email')) {
+            $request->user()->email_verified_at = null;
+        }
+
+        $request->user()->save();
+
+        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+
+
+
+    /**
+     * Handle profile picture upload
+     */
+    private function handleProfilePictureUpload($request, $validatedData)
+    {
+        $user = $request->user();
+        
+
+        // Delete old profile picture if exists
+        if ($user->profile_picture) {
+            $this->deleteOldProfilePicture($user->profile_picture, $user->id);
+        }
+        
+        // Get the uploaded file
+        $image = $request->file('profile_picture');
+        
+        if (!$image || !$image->isValid()) {
+            throw new \Exception('Invalid or missing uploaded file');
+        }
+        
+
+        // Log image information for debugging
+        Log::info('Profile picture upload attempt', [
+            'user_id' => $user->id,
+            'filename' => $image->getClientOriginalName(),
+            'filesize' => $image->getSize(),
+            'mime_type' => $image->getMimeType(),
+            'client_extension' => $image->getClientOriginalExtension(),
+        ]);
+        
+
+        // Optional image information logging (no dimension restrictions)
+        try {
+            $imageInfo = getimagesize($image->getPathname());
+            if ($imageInfo !== false) {
+                $width = $imageInfo[0];
+                $height = $imageInfo[1];
+                
+
+                // Log dimensions for debugging (no restrictions)
+                Log::info('Image dimensions detected', [
+                    'user_id' => $user->id,
+                    'filename' => $image->getClientOriginalName(),
+                    'width' => $width,
+                    'height' => $height,
+                    'aspect_ratio' => round($width / $height, 2),
+                ]);
+                
+
+            } else {
+                Log::warning('Could not get image dimensions (file may be corrupted)', [
+                    'user_id' => $user->id,
+                    'filename' => $image->getClientOriginalName(),
+                ]);
+            }
+
+        } catch (\Exception $e) {
+            // Continue processing even if we can't get image info
+            Log::warning('Image dimension check failed, proceeding with upload', [
+                'user_id' => $user->id,
+                'filename' => $image->getClientOriginalName(),
+                'error' => $e->getMessage(),
+            ]);
+        }
+        
+
+        // Generate unique filename
+        $imageName = time() . '_' . $user->id . '.' . $image->getClientOriginalExtension();
+        
+        // Store using Laravel's Storage facade in the public disk
+        $imagePath = 'profile-pictures/' . $imageName;
+        
+        try {
+            // Store the file using Laravel's storage system
+            Storage::disk('public')->put($imagePath, file_get_contents($image));
+            
+            // Verify the file was stored successfully
+            if (!Storage::disk('public')->exists($imagePath)) {
+                throw new \Exception('Failed to store uploaded file in Laravel storage');
+            }
+            
+
+            // Log successful upload
+            Log::info('Profile picture uploaded successfully', [
+                'user_id' => $user->id,
+                'image_name' => $imageName,
+                'storage_path' => $imagePath,
+                'public_url' => Storage::disk('public')->url($imagePath),
+            ]);
+            
+
+        } catch (\Exception $e) {
+            Log::error('Profile picture upload failed', [
+                'user_id' => $user->id,
+                'image_name' => $imageName,
+                'error' => $e->getMessage(),
+            ]);
+            throw $e;
+        }
+        
+        // Update the profile picture path in validated data
+        $validatedData['profile_picture'] = $imagePath;
+        
+        return $validatedData;
+    }
+
+
+
+    /**
+     * Delete old profile picture
+     */
+    private function deleteOldProfilePicture($oldPicture, $userId = null)
+    {
+        try {
+            // Use Storage facade to delete the file
+            if (Storage::disk('public')->exists($oldPicture)) {
+                Storage::disk('public')->delete($oldPicture);
+                
+                Log::info('Old profile picture deleted successfully', [
+                    'user_id' => $userId,
+                    'deleted_file' => $oldPicture,
+                ]);
+            } else {
+                Log::warning('Old profile picture not found for deletion', [
+                    'user_id' => $userId,
+                    'missing_file' => $oldPicture,
+                ]);
+            }
+        } catch (\Exception $e) {
+            Log::error('Failed to delete old profile picture', [
+                'user_id' => $userId,
+                'file' => $oldPicture,
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * Delete the user's account.
+     */
+    public function destroy(Request $request): RedirectResponse
+    {
+        $request->validateWithBag('userDeletion', [
+            'password' => ['required', 'current_password'],
+        ]);
+
+        $user = $request->user();
+
+        Auth::logout();
+
+        $user->delete();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return Redirect::to('/');
+    }
+}

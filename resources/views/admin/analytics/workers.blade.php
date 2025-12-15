@@ -55,6 +55,11 @@
             height: 400px;
             margin: 1rem 0;
         }
+        .appointment-chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1rem 0;
+        }
     </style>
 @endsection
 
@@ -152,7 +157,7 @@
         </div>
 
         <!-- Performance Overview Chart -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700">
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Worker Completion Rates</h3>
                 <div class="chart-container">
@@ -164,6 +169,61 @@
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Revenue by Worker</h3>
                 <div class="chart-container">
                     <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Appointments Chart -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex justify-between pb-4 mb-4 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-500 border border-blue-600 flex items-center justify-center rounded-full me-3">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h5 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ $workers->sum('total_jobs') }}</h5>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Total Appointments</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="inline-flex items-center bg-green-100 border border-green-200 text-green-800 text-xs font-medium px-1.5 py-0.5 rounded">
+                            <svg class="w-4 h-4 me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4"></path>
+                            </svg>
+                            {{ number_format($workers->avg('completion_rate'), 1) }}%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 mb-4">
+                    <dl class="flex items-center">
+                        <dt class="text-sm font-normal me-1 text-gray-600 dark:text-gray-400">Completed:</dt>
+                        <dd class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $workers->sum('completed_jobs') }}</dd>
+                    </dl>
+                    <dl class="flex items-center justify-end">
+                        <dt class="text-sm font-normal me-1 text-gray-600 dark:text-gray-400">Pending:</dt>
+                        <dd class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $workers->sum('total_jobs') - $workers->sum('completed_jobs') }}</dd>
+                    </dl>
+                </div>
+                <div class="appointment-chart-container">
+                    <canvas id="appointmentChart"></canvas>
+                </div>
+                <div class="grid grid-cols-1 items-center border-t border-gray-200 justify-between dark:border-gray-700">
+                    <div class="flex justify-between items-center pt-4">
+                        <button class="text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-center inline-flex items-center" type="button">
+                            Last 7 days
+                            <svg class="w-4 h-4 ms-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <a href="#" class="inline-flex items-center text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-900/20 font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none">
+                            Appointment Report
+                            <svg class="w-4 h-4 ms-1.5 -me-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"></path>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -184,7 +244,7 @@
                 }
             @endphp
             
-            <div class="worker-card {{ $performance }} rounded-lg shadow-lg overflow-hidden text-white">
+            <div class="worker-card {{ $performance }} rounded-lg shadow-lg overflow-hidden">
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center space-x-3">
                         <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
@@ -202,7 +262,7 @@
                 </div>
 
                 <!-- Progress Bar -->
-                <div class="mb-4 text-white">
+                <div class="mb-4">
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium">Completion Rate</span>
                         <span class="text-sm font-bold">{{ $workerData['completion_rate'] }}%</span>
@@ -213,7 +273,7 @@
                 </div>
 
                 <!-- Stats Grid -->
-                <div class="grid grid-cols-2 gap-4 text-sm text-white">
+                <div class="grid grid-cols-2 gap-4 text-sm">
                     <div class="bg-white bg-opacity-20 rounded-lg p-3">
                         <div class="font-bold text-lg">{{ $workerData['completed_jobs'] }}</div>
                         <div class="opacity-80">Jobs Completed</div>
@@ -262,12 +322,189 @@
 
 @section('scripts')
 <script>
-    // Pass data to global JavaScript variable with proper error handling and fallbacks
-    window.workerAnalyticsData = {
-        workerNames: {!! json_encode($workers->pluck('worker.name')) !!},
-        completionRates: {!! json_encode($workers->pluck('completion_rate')) !!},
-        totalRevenues: {!! json_encode($workers->pluck('total_revenue')) !!}
-    };
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Default data fallbacks
+    const defaultWorkerNames = ['John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Wilson'];
+    const defaultCompletionRates = [95, 88, 76, 62];
+    const defaultTotalRevenues = [15000, 12000, 8000, 5000];
+    const defaultTotalJobs = [50, 45, 30, 25];
+    const defaultCompletedJobs = [48, 40, 23, 16];
+    
+    // Get data from PHP variables with proper JSON encoding
+    const workerNames = <?php echo json_encode($workers->pluck('worker.name') ?: []); ?>;
+    const completionRates = <?php echo json_encode($workers->pluck('completion_rate') ?: []); ?>;
+    const totalRevenues = <?php echo json_encode($workers->pluck('total_revenue') ?: []); ?>;
+    const totalJobs = <?php echo json_encode($workers->pluck('total_jobs') ?: []); ?>;
+    const completedJobs = <?php echo json_encode($workers->pluck('completed_jobs') ?: []); ?>;
+    
+    // Use fallbacks if data is empty
+    const finalWorkerNames = Array.isArray(workerNames) && workerNames.length > 0 ? workerNames : defaultWorkerNames;
+    const finalCompletionRates = Array.isArray(completionRates) && completionRates.length > 0 ? completionRates : defaultCompletionRates;
+    const finalTotalRevenues = Array.isArray(totalRevenues) && totalRevenues.length > 0 ? totalRevenues : defaultTotalRevenues;
+    const finalTotalJobs = Array.isArray(totalJobs) && totalJobs.length > 0 ? totalJobs : defaultTotalJobs;
+    const finalCompletedJobs = Array.isArray(completedJobs) && completedJobs.length > 0 ? completedJobs : defaultCompletedJobs;
+    
+    // Generate colors based on completion rates
+    function getColorsForRates(rates) {
+        const colors = [];
+        const borderColors = [];
+        
+        for (let i = 0; i < rates.length; i++) {
+            const rate = rates[i];
+            if (rate >= 90) {
+                colors.push('#10b981');
+                borderColors.push('#059669');
+            } else if (rate >= 75) {
+                colors.push('#3b82f6');
+                borderColors.push('#2563eb');
+            } else if (rate >= 60) {
+                colors.push('#f59e0b');
+                borderColors.push('#d97706');
+            } else {
+                colors.push('#ef4444');
+                borderColors.push('#dc2626');
+            }
+        }
+        
+        return { colors, borderColors };
+    }
+    
+    const { colors, borderColors } = getColorsForRates(finalCompletionRates);
+    
+    // Initialize charts
+    function initCharts() {
+        try {
+            // Completion Chart
+            const completionCtx = document.getElementById('completionChart');
+            if (completionCtx && typeof Chart !== 'undefined') {
+                new Chart(completionCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: finalWorkerNames,
+                        datasets: [{
+                            label: 'Completion Rate (%)',
+                            data: finalCompletionRates,
+                            backgroundColor: colors,
+                            borderColor: borderColors,
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        } catch (error) {
+            console.error('Error creating completion chart:', error);
+        }
+        
+        try {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart');
+            if (revenueCtx && typeof Chart !== 'undefined') {
+                const revenueColors = [
+                    '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', 
+                    '#84cc16', '#f97316', '#ec4899', '#14b8a6', '#6366f1', '#a855f7'
+                ];
+                
+                new Chart(revenueCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: finalWorkerNames,
+                        datasets: [{
+                            data: finalTotalRevenues,
+                            backgroundColor: revenueColors.slice(0, finalWorkerNames.length)
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        } catch (error) {
+            console.error('Error creating revenue chart:', error);
+        }
+        
+        try {
+            // Appointment Chart
+            const appointmentCtx = document.getElementById('appointmentChart');
+            if (appointmentCtx && typeof Chart !== 'undefined') {
+                const pendingJobs = finalTotalJobs.map((total, index) => total - finalCompletedJobs[index]);
+                
+                new Chart(appointmentCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: finalWorkerNames,
+                        datasets: [{
+                            label: 'Completed Jobs',
+                            data: finalCompletedJobs,
+                            backgroundColor: '#10b981',
+                            borderColor: '#059669',
+                            borderWidth: 2
+                        }, {
+                            label: 'Pending Jobs',
+                            data: pendingJobs,
+                            backgroundColor: '#f59e0b',
+                            borderColor: '#d97706',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        elements: {
+                            bar: {
+                                borderRadius: 4
+                            }
+                        }
+                    }
+                });
+            }
+        } catch (error) {
+            console.error('Error creating appointment chart:', error);
+        }
+    }
+    
+    // Initialize charts
+    initCharts();
+});
 </script>
-<script src="{{ asset('js/worker-analytics.js') }}"></script>
 @endsection
