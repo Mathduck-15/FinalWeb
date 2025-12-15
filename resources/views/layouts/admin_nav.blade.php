@@ -1,4 +1,7 @@
 
+
+
+
 <div class="antialiased bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
     <!-- Enhanced Top Navigation -->
     <nav class="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-800 border-b border-blue-700/30 px-4 py-3 dark:from-gray-800 dark:to-gray-900 dark:border-gray-700/50 fixed left-0 right-0 top-0 z-40 backdrop-blur-sm bg-opacity-95">
@@ -204,8 +207,9 @@
 
             <!-- Navigation Menu -->
             <ul class="space-y-2">
+
                 <li>
-                    <a href="{{ route('admin.analytics.dashboard') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.analytics.dashboard') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700' }}">
+                    <a href="{{ route('admin.analytics.dashboard') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.analytics.dashboard') ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white shadow-lg shadow-blue-500/25' : 'text-white hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700' }}">
                         <div class="flex-shrink-0 w-8 h-8 {{ request()->routeIs('admin.analytics.dashboard') ? 'bg-white/20' : 'bg-blue-100 group-hover:bg-blue-200 dark:bg-gray-700 dark:group-hover:bg-gray-600' }} rounded-lg flex items-center justify-center mr-3 transition-all duration-200">
                             <svg class="w-4 h-4 {{ request()->routeIs('admin.analytics.dashboard') ? 'text-white' : 'text-blue-600 dark:text-blue-400' }}" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
@@ -218,8 +222,9 @@
                         <div class="w-2 h-2 rounded-full {{ request()->routeIs('admin.analytics.dashboard') ? 'bg-white' : 'bg-blue-500 opacity-0 group-hover:opacity-100' }} transition-all duration-200"></div>
                     </a>
                 </li>
+
                 <li>
-                    <a href="{{ route('admin.analytics.workers') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.analytics.workers') ? 'bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg shadow-green-500/25' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700' }}">
+                    <a href="{{ route('admin.analytics.workers') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.analytics.workers') ? 'bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg shadow-green-500/25' : 'text-white hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700' }}">
                         <div class="flex-shrink-0 w-8 h-8 {{ request()->routeIs('admin.analytics.workers') ? 'bg-white/20' : 'bg-green-100 group-hover:bg-green-200 dark:bg-gray-700 dark:group-hover:bg-gray-600' }} rounded-lg flex items-center justify-center mr-3 transition-all duration-200">
                             <svg class="w-4 h-4 {{ request()->routeIs('admin.analytics.workers') ? 'text-white' : 'text-green-600 dark:text-green-400' }}" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
@@ -232,8 +237,9 @@
                         <div class="w-2 h-2 rounded-full {{ request()->routeIs('admin.analytics.workers') ? 'bg-white' : 'bg-green-500 opacity-0 group-hover:opacity-100' }} transition-all duration-200"></div>
                     </a>
                 </li>
+
                 <li>
-                    <a href="{{ route('admin.workers.index') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.workers.*') ? 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/25' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700' }}">
+                    <a href="{{ route('admin.workers.index') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.workers.*') ? 'bg-gradient-to-r from-purple-500 to-purple-600 text-white shadow-lg shadow-purple-500/25' : 'text-white hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700' }}">
                         <div class="flex-shrink-0 w-8 h-8 {{ request()->routeIs('admin.workers.*') ? 'bg-white/20' : 'bg-purple-100 group-hover:bg-purple-200 dark:bg-gray-700 dark:group-hover:bg-gray-600' }} rounded-lg flex items-center justify-center mr-3 transition-all duration-200">
                             <svg class="w-4 h-4 {{ request()->routeIs('admin.workers.*') ? 'text-white' : 'text-purple-600 dark:text-purple-400' }}" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
@@ -246,8 +252,9 @@
                         <div class="w-2 h-2 rounded-full {{ request()->routeIs('admin.workers.*') ? 'bg-white' : 'bg-purple-500 opacity-0 group-hover:opacity-100' }} transition-all duration-200"></div>
                     </a>
                 </li>
+
                 <li>
-                    <a href="{{ route('admin.appointments.index') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.appointments.*') ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/25' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700' }}">
+                    <a href="{{ route('admin.appointments.index') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.appointments.*') ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/25' : 'text-white hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700' }}">
                         <div class="flex-shrink-0 w-8 h-8 {{ request()->routeIs('admin.appointments.*') ? 'bg-white/20' : 'bg-orange-100 group-hover:bg-orange-200 dark:bg-gray-700 dark:group-hover:bg-gray-600' }} rounded-lg flex items-center justify-center mr-3 transition-all duration-200">
                             <svg class="w-4 h-4 {{ request()->routeIs('admin.appointments.*') ? 'text-white' : 'text-orange-600 dark:text-orange-400' }}" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
@@ -263,8 +270,9 @@
                         </div>
                     </a>
                 </li>
+
                 <li>
-                    <a href="{{ route('admin.reports.index') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.reports.*') ? 'bg-gradient-to-r from-teal-500 to-teal-600 text-white shadow-lg shadow-teal-500/25' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700' }}">
+                    <a href="{{ route('admin.reports.index') }}" class="flex items-center p-3 text-sm font-medium rounded-xl transition-all duration-200 group {{ request()->routeIs('admin.reports.*') ? 'bg-gradient-to-r from-teal-500 to-teal-600 text-white shadow-lg shadow-teal-500/25' : 'text-white hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700' }}">
                         <div class="flex-shrink-0 w-8 h-8 {{ request()->routeIs('admin.reports.*') ? 'bg-white/20' : 'bg-teal-100 group-hover:bg-teal-200 dark:bg-gray-700 dark:group-hover:bg-gray-600' }} rounded-lg flex items-center justify-center mr-3 transition-all duration-200">
                             <svg class="w-4 h-4 {{ request()->routeIs('admin.reports.*') ? 'text-white' : 'text-teal-600 dark:text-teal-400' }}" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>

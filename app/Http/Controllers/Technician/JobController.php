@@ -16,14 +16,42 @@ class JobController extends Controller
         abort_unless(Auth::check() && Auth::user()->role === 'technician', 403);
     }
 
-    public function index()
+
+    public function index(Request $request)
     {
         $this->ensureTechnician();
+        $searchQuery = $request->get('search');
+        $statusFilter = $request->get('status');
+        
         $jobs = Appointment::with(['serviceType'])
-            ->where('assigned_technician_id', Auth::id())
-            ->orderBy('preferred_datetime')
-            ->paginate(15);
-        return view('technician.jobs.index', compact('jobs'));
+            ->where('assigned_technician_id', Auth::id());
+
+        // Search functionality
+        if ($searchQuery) {
+            $jobs->where(function($q) use ($searchQuery) {
+                $q->where('contact_name', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('contact_phone', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('contact_email', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('tracking_code', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('city', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('country', 'LIKE', "%{$searchQuery}%")
+                  ->orWhereHas('serviceType', function($q) use ($searchQuery) {
+                      $q->where('name', 'LIKE', "%{$searchQuery}%");
+                  });
+            });
+        }
+
+        // Status filter
+        if ($statusFilter) {
+            $jobs->where('status', $statusFilter);
+        }
+
+        $jobs = $jobs->orderBy('preferred_datetime', 'desc')->paginate(15);
+        
+        // Preserve search parameters in pagination
+        $jobs->appends($request->only(['search', 'status']));
+        
+        return view('technician.jobs.index', compact('jobs', 'searchQuery', 'statusFilter'));
     }
 
     public function show($id)

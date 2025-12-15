@@ -112,7 +112,7 @@
                         <!-- Price & Action -->
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$99</span>
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$19</span>
                                 <span class="text-sm text-gray-500 dark:text-gray-400">starting from</span>
                             </div>
                             <form action="{{ route('dashboard.appointment') }}" method="POST">
@@ -171,7 +171,7 @@
                         <!-- Price & Action -->
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$89</span>
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$19</span>
                                 <span class="text-sm text-gray-500 dark:text-gray-400">starting from</span>
                             </div>
                             <form action="{{ route('dashboard.appointment') }}" method="POST">
@@ -231,7 +231,7 @@
                         <!-- Price & Action -->
                         <div class="flex items-center justify-between">
                             <div>
-                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$79</span>
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$19</span>
                                 <span class="text-sm text-gray-500 dark:text-gray-400">starting from</span>
                             </div>
                             <form action="{{ route('dashboard.appointment') }}" method="POST">
@@ -276,11 +276,6 @@
                 HandyHelper    
             </a>
             <p class="my-6 text-gray-500 dark:text-gray-400">Best website to hire contractors.</p>
-
-            <div class="text-center my-4">
-                <p class="text-gray-500 dark:text-gray-400 mb-2">Interested? Apply here:</p>
-                <a href="/apply" class="inline-block px-4 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Apply Now</a>
-            </div>
             <ul class="flex flex-wrap justify-center items-center mb-6 text-gray-900 dark:text-white">
                 <li>
                     <a href="#" class="mr-4 hover:underline md:mr-6 ">About</a>

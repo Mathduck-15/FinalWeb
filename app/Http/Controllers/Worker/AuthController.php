@@ -84,10 +84,13 @@ class AuthController extends Controller
     }
 
 
-    public function dashboard()
+
+    public function dashboard(Request $request)
     {
         $user = Auth::user();
         abort_unless($user && $user->role === 'technician', 403);
+        
+        $searchQuery = $request->get('search');
         
         // Get job statistics
         $totalJobs = \App\Models\Appointment::where('assigned_technician_id', $user->id)->count();
@@ -102,15 +105,27 @@ class AuthController extends Controller
             'completed_jobs' => $completedJobs,
         ];
         
-
-        // Get recent jobs
-        $recentJobs = \App\Models\Appointment::with('serviceType')
-            ->where('assigned_technician_id', $user->id)
-            ->orderBy('preferred_datetime', 'desc')
-            ->limit(5)
-            ->get();
+        // Get recent jobs with search functionality
+        $recentJobsQuery = \App\Models\Appointment::with('serviceType')
+            ->where('assigned_technician_id', $user->id);
+            
+        if ($searchQuery) {
+            $recentJobsQuery->where(function($q) use ($searchQuery) {
+                $q->where('contact_name', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('contact_phone', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('contact_email', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('tracking_code', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('city', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('country', 'LIKE', "%{$searchQuery}%")
+                  ->orWhereHas('serviceType', function($q) use ($searchQuery) {
+                      $q->where('name', 'LIKE', "%{$searchQuery}%");
+                  });
+            });
+        }
+            
+        $recentJobs = $recentJobsQuery->orderBy('preferred_datetime', 'desc')->limit(10)->get();
             
         $profile = WorkerProfile::with('serviceType')->where('user_id', $user->id)->first();
-        return view('worker.dashboard', compact('user', 'profile', 'stats', 'recentJobs'));
+        return view('worker.dashboard', compact('user', 'profile', 'stats', 'recentJobs', 'searchQuery'));
     }
 }

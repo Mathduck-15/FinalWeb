@@ -30,9 +30,29 @@
                     @error('password')<div class="text-red-600 text-sm">{{ $message }}</div>@enderror
                 </div>
 
+
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Confirm Password</label>
                     <input type="password" name="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Occupation/Service Type</label>
+                    <select name="service_type_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+                        <option value="">Select Occupation</option>
+                        @foreach($serviceTypes as $serviceType)
+                            <option value="{{ $serviceType->id }}" {{ old('service_type_id') == $serviceType->id ? 'selected' : '' }}>
+                                {{ $serviceType->name }} - {{ $serviceType->description }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('service_type_id')<div class="text-red-600 text-sm">{{ $message }}</div>@enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio (Optional)</label>
+                    <textarea name="bio" rows="3" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white" placeholder="Brief description about the worker...">{{ old('bio') }}</textarea>
+                    @error('bio')<div class="text-red-600 text-sm">{{ $message }}</div>@enderror
                 </div>
 
                 <div class="pt-2">

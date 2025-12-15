@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Chart.js Test</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            .chart-container {
+                position: relative;
+                height: 400px;
+                margin: 20px;
+                border: 1px solid #ccc;
+                padding: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Chart.js Test Page</h1>
+        <div class="chart-container">
+            <canvas id="testChart"></canvas>
+        </div>
+
+        <script>
+            // Test if Chart.js is loaded
+            console.log("Chart.js loaded:", typeof Chart !== "undefined");
+
+            if (typeof Chart !== "undefined") {
+                console.log("Creating test chart...");
+
+                var ctx = document.getElementById("testChart").getContext("2d");
+                new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: [
+                            "January",
+                            "February",
+                            "March",
+                            "April",
+                            "May",
+                        ],
+                        datasets: [
+                            {
+                                label: "Test Data",
+                                data: [65, 59, 80, 81, 56],
+                                backgroundColor: "rgba(54, 162, 235, 0.2)",
+                                borderColor: "rgba(54, 162, 235, 1)",
+                                borderWidth: 1,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                    },
+                });
+
+                console.log("Test chart created successfully!");
+            } else {
+                console.error("Chart.js not loaded!");
+                document.getElementById("testChart").parentElement.innerHTML =
+                    '<div style="color: red; text-align: center; padding: 20px;">Chart.js library not loaded!</div>';
+            }
+        </script>
+    </body>
+</html>

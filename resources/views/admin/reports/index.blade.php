@@ -7,6 +7,7 @@
             <div class="p-6">
                 <div class="flex items-center justify-between mb-6">
 
+
                     <h2 class="text-2xl font-semibold text-gray-900 dark:text-gray-100">Service Reports</h2>
                     <div class="flex space-x-4">
                         <a href="{{ route('admin.appointments.index') }}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm">

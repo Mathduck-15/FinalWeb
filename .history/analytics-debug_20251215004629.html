@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Analytics Debug Test</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 20px;
+            }
+            .debug-section {
+                margin: 20px 0;
+                padding: 10px;
+                border: 1px solid #ccc;
+            }
+            .chart-container {
+                position: relative;
+                height: 300px;
+                width: 400px;
+                border: 2px solid #e5e7eb;
+                margin: 10px 0;
+            }
+            .error {
+                color: red;
+            }
+            .success {
+                color: green;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Analytics Chart Debug Test</h1>
+
+        <div class="debug-section">
+            <h3>Debug Information:</h3>
+            <div id="debug-output"></div>
+        </div>
+
+        <div class="debug-section">
+            <h3>Chart Tests:</h3>
+            <div class="chart-container">
+                <canvas id="test-chart"></canvas>
+            </div>
+        </div>
+
+        <script>
+            function debug(message, isError = false) {
+                const debugOutput = document.getElementById("debug-output");
+                const className = isError ? "error" : "success";
+                debugOutput.innerHTML += `<div class="${className}">${message}</div>`;
+                console.log(message);
+            }
+
+            debug("=== Analytics Debug Started ===");
+            debug("Chart.js loaded: " + (typeof Chart !== "undefined"));
+            debug(
+                "Canvas element found: " +
+                    !!document.getElementById("test-chart")
+            );
+
+            if (
+                typeof Chart !== "undefined" &&
+                document.getElementById("test-chart")
+            ) {
+                debug("Creating test chart...");
+
+                try {
+                    const ctx = document
+                        .getElementById("test-chart")
+                        .getContext("2d");
+                    new Chart(ctx, {
+                        type: "bar",
+                        data: {
+                            labels: ["Test 1", "Test 2", "Test 3"],
+                            datasets: [
+                                {
+                                    label: "Test Data",
+                                    data: [10, 20, 30],
+                                    backgroundColor: [
+                                        "#3b82f6",
+                                        "#10b981",
+                                        "#f59e0b",
+                                    ],
+                                },
+                            ],
+                        },
+                        options: {
+                            responsive: false,
+                            maintainAspectRatio: false,
+                        },
+                    });
+                    debug("Test chart created successfully!", false);
+                } catch (error) {
+                    debug("Error creating test chart: " + error.message, true);
+                }
+            } else {
+                debug("Cannot create chart - missing dependencies", true);
+            }
+
+            debug("=== Debug Complete ===");
+        </script>
+    </body>
+</html>

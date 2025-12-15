@@ -12,21 +12,49 @@ use Illuminate\Support\Facades\Auth;
 
 class AppointmentController extends Controller
 {
+
     public function index(Request $request)
     {
+        $searchQuery = $request->get('search');
+        $statusFilter = $request->get('status');
+        $serviceTypeFilter = $request->get('service_type_id');
+        
         $query = Appointment::with(['customer', 'technician', 'serviceType'])
             ->orderBy('created_at', 'desc');
 
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
+        // Search functionality
+        if ($searchQuery) {
+            $query->where(function($q) use ($searchQuery) {
+                $q->where('contact_name', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('contact_phone', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('contact_email', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('tracking_code', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('city', 'LIKE', "%{$searchQuery}%")
+                  ->orWhere('country', 'LIKE', "%{$searchQuery}%")
+                  ->orWhereHas('serviceType', function($q) use ($searchQuery) {
+                      $q->where('name', 'LIKE', "%{$searchQuery}%");
+                  })
+                  ->orWhereHas('technician', function($q) use ($searchQuery) {
+                      $q->where('name', 'LIKE', "%{$searchQuery}%");
+                  });
+            });
         }
-        if ($request->filled('service_type_id')) {
-            $query->where('service_type_id', $request->service_type_id);
+
+        // Existing filters
+        if ($statusFilter) {
+            $query->where('status', $statusFilter);
+        }
+        if ($serviceTypeFilter) {
+            $query->where('service_type_id', $serviceTypeFilter);
         }
 
         $appointments = $query->paginate(15);
         $services = ServiceType::orderBy('name')->get();
-        return view('admin.appointments.index', compact('appointments', 'services'));
+        
+        // Preserve search parameters in pagination
+        $appointments->appends($request->only(['search', 'status', 'service_type_id']));
+        
+        return view('admin.appointments.index', compact('appointments', 'services', 'searchQuery', 'statusFilter', 'serviceTypeFilter'));
     }
 
     public function show($id)

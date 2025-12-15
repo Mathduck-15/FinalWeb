@@ -11,10 +11,20 @@ use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
-    public function create()
+
+    public function create(Request $request)
     {
         $services = ServiceType::where('is_active', true)->orderBy('name')->get();
-        return view('booking.create', compact('services'));
+        $selectedService = null;
+        
+        // Check if service parameter is passed from URL
+        if ($request->has('service')) {
+            $selectedService = ServiceType::where('name', $request->service)
+                ->where('is_active', true)
+                ->first();
+        }
+        
+        return view('booking.create', compact('services', 'selectedService'));
     }
 
     public function store(Request $request)

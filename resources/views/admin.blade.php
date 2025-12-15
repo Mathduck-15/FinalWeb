@@ -2,7 +2,7 @@
 @extends('layouts.admin_app')
 
 @section('content')
-<div class=" pl-4 p-4 md:ml-64 pt-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+<div class=" pr-10 md-64 pt-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
     <div class="max-w-3xl mx-auto">
         <div class="flex items-center justify-between mb-6">
             <div>
@@ -20,28 +20,24 @@
                 <div class="text-sm text-gray-500 dark:text-gray-400">Total Users</div>
                 <div class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{{ number_format($stats['total_users']) }}</div>
                 <div class="mt-1 text-xs text-green-600">
-                    <i class="fas fa-arrow-up mr-1"></i>12% from last month
                 </div>
             </div>
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-green-500">
                 <div class="text-sm text-gray-500 dark:text-gray-400">Total Appointments</div>
                 <div class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{{ number_format($stats['total_appointments']) }}</div>
                 <div class="mt-1 text-xs text-green-600">
-                    <i class="fas fa-arrow-up mr-1"></i>8% from last month
                 </div>
             </div>
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-yellow-500">
                 <div class="text-sm text-gray-500 dark:text-gray-400">Pending Appointments</div>
                 <div class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">{{ number_format($stats['pending_appointments']) }}</div>
                 <div class="mt-1 text-xs text-yellow-600">
-                    <i class="fas fa-clock mr-1"></i>Needs attention
                 </div>
             </div>
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4 border-l-4 border-purple-500">
                 <div class="text-sm text-gray-500 dark:text-gray-400">Total Revenue</div>
                 <div class="mt-2 text-3xl font-bold text-gray-900 dark:text-white">${{ number_format($stats['total_revenue'], 2) }}</div>
                 <div class="mt-1 text-xs text-green-600">
-                    <i class="fas fa-arrow-up mr-1"></i>23% from last month
                 </div>
             </div>
         </div>

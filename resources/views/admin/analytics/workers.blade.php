@@ -60,12 +60,11 @@
 
 
 @section('content')
-<div class="p-4 pt-4">
+<div class="p-4 pt-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
     <div class="max-w-7xl mx-auto">
         <!-- Header -->
         <div class="flex justify-between items-center mb-6">
             <div>
-
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Worker Progress Analytics</h1>
                 <p class="text-gray-600 dark:text-gray-400 mt-1">Individual worker performance and progress tracking</p>
             </div>
@@ -98,7 +97,6 @@
                     </div>
                     <div class="ml-4">
                         <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Workers</p>
-
                         <p class="text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ $workers->count() }}</p>
                     </div>
                 </div>
@@ -115,7 +113,6 @@
                     </div>
                     <div class="ml-4">
                         <p class="text-sm font-medium text-gray-600 dark:text-gray-400">High Performers</p>
-
                         <p class="text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ $workers->where('completion_rate', '>=', 90)->count() }}</p>
                     </div>
                 </div>
@@ -132,7 +129,6 @@
                     </div>
                     <div class="ml-4">
                         <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Avg Completion Rate</p>
-
                         <p class="text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ number_format($workers->avg('completion_rate'), 1) }}%</p>
                     </div>
                 </div>
@@ -149,7 +145,6 @@
                     </div>
                     <div class="ml-4">
                         <p class="text-sm font-medium text-gray-600 dark:text-gray-400">Total Revenue</p>
-
                         <p class="text-2xl font-semibold text-gray-900 dark:text-gray-100">${{ number_format($workers->sum('total_revenue'), 0) }}</p>
                     </div>
                 </div>
@@ -159,7 +154,6 @@
         <!-- Performance Overview Chart -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700">
-
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Worker Completion Rates</h3>
                 <div class="chart-container">
                     <canvas id="completionChart"></canvas>
@@ -167,7 +161,6 @@
             </div>
 
             <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700">
-
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Revenue by Worker</h3>
                 <div class="chart-container">
                     <canvas id="revenueChart"></canvas>
@@ -191,7 +184,7 @@
                 }
             @endphp
             
-            <div class="worker-card {{ $performance }} rounded-lg shadow-lg overflow-hidden">
+            <div class="worker-card {{ $performance }} rounded-lg shadow-lg overflow-hidden text-white">
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center space-x-3">
                         <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
@@ -209,7 +202,7 @@
                 </div>
 
                 <!-- Progress Bar -->
-                <div class="mb-4">
+                <div class="mb-4 text-white">
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-sm font-medium">Completion Rate</span>
                         <span class="text-sm font-bold">{{ $workerData['completion_rate'] }}%</span>
@@ -220,7 +213,7 @@
                 </div>
 
                 <!-- Stats Grid -->
-                <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="grid grid-cols-2 gap-4 text-sm text-white">
                     <div class="bg-white bg-opacity-20 rounded-lg p-3">
                         <div class="font-bold text-lg">{{ $workerData['completed_jobs'] }}</div>
                         <div class="opacity-80">Jobs Completed</div>
@@ -257,7 +250,6 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     </svg>
                 </div>
-
                 <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">No Workers Found</h3>
                 <p class="text-gray-500 dark:text-gray-400">No technician workers have been registered yet.</p>
             </div>
@@ -265,80 +257,17 @@
         </div>
     </div>
 </div>
-
 @endsection
+
 
 @section('scripts')
 <script>
-// Completion Chart
-const completionCtx = document.getElementById('completionChart').getContext('2d');
-new Chart(completionCtx, {
-    type: 'bar',
-    data: {
-        labels: {!! json_encode($workers->pluck('worker.name')->toArray()) !!},
-        datasets: [{
-            label: 'Completion Rate (%)',
-            data: {!! json_encode($workers->pluck('completion_rate')->toArray()) !!},
-            backgroundColor: {!! json_encode($workers->pluck('completion_rate')->map(function($rate) {
-                if ($rate >= 90) return '#10b981';
-                elseif ($rate >= 75) return '#3b82f6';
-                elseif ($rate >= 60) return '#f59e0b';
-                else return '#ef4444';
-            })->toArray()) !!},
-            borderColor: {!! json_encode($workers->pluck('completion_rate')->map(function($rate) {
-                if ($rate >= 90) return '#059669';
-                elseif ($rate >= 75) return '#2563eb';
-                elseif ($rate >= 60) return '#d97706';
-                else return '#dc2626';
-            })->toArray()) !!},
-            borderWidth: 2
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                display: false
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                max: 100,
-                ticks: {
-                    callback: function(value) {
-                        return value + '%';
-                    }
-                }
-            }
-        }
-    }
-});
-
-// Revenue Chart
-const revenueCtx = document.getElementById('revenueChart').getContext('2d');
-new Chart(revenueCtx, {
-    type: 'doughnut',
-    data: {
-        labels: {!! json_encode($workers->pluck('worker.name')->toArray()) !!},
-        datasets: [{
-            data: {!! json_encode($workers->pluck('total_revenue')->toArray()) !!},
-            backgroundColor: [
-                '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', 
-                '#84cc16', '#f97316', '#ec4899', '#14b8a6', '#6366f1', '#8b5cf6'
-            ]
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                position: 'bottom'
-            }
-        }
-    }
-});
+    // Pass data to global JavaScript variable with proper error handling and fallbacks
+    window.workerAnalyticsData = {
+        workerNames: {!! json_encode($workers->pluck('worker.name')) !!},
+        completionRates: {!! json_encode($workers->pluck('completion_rate')) !!},
+        totalRevenues: {!! json_encode($workers->pluck('total_revenue')) !!}
+    };
 </script>
+<script src="{{ asset('js/worker-analytics.js') }}"></script>
 @endsection

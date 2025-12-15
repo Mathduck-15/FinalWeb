@@ -48,10 +48,13 @@ Route::middleware(['auth', IsAdmin::class])->group(function () {
     Route::post('/admin/appointments/{id}/assign', [AdminAppointmentController::class, 'assign'])->name('admin.appointments.assign');
     Route::post('/admin/appointments/{id}/status', [AdminAppointmentController::class, 'updateStatus'])->name('admin.appointments.status');
 
+
     // Workers
     Route::get('/admin/workers', [\App\Http\Controllers\Admin\WorkerController::class, 'index'])->name('admin.workers.index');
     Route::get('/admin/workers/create', [\App\Http\Controllers\Admin\WorkerController::class, 'create'])->name('admin.workers.create');
     Route::post('/admin/workers', [\App\Http\Controllers\Admin\WorkerController::class, 'store'])->name('admin.workers.store');
+    Route::get('/admin/workers/{id}/edit', [\App\Http\Controllers\Admin\WorkerController::class, 'edit'])->name('admin.workers.edit');
+    Route::patch('/admin/workers/{id}', [\App\Http\Controllers\Admin\WorkerController::class, 'update'])->name('admin.workers.update');
     Route::delete('/admin/workers/{id}', [\App\Http\Controllers\Admin\WorkerController::class, 'destroy'])->name('admin.workers.destroy');
 
 
@@ -70,9 +73,18 @@ Route::post('/worker/register', [\App\Http\Controllers\Worker\AuthController::cl
 Route::post('/worker/login', [\App\Http\Controllers\Worker\AuthController::class, 'login'])->name('worker.login.store');
 Route::get('/worker/dashboard', [\App\Http\Controllers\Worker\AuthController::class, 'dashboard'])->middleware('auth')->name('worker.dashboard');
 
+
 // Technician job routes (protected by technician role)
 Route::middleware('auth')->group(function () {
     Route::get('/technician/jobs', [\App\Http\Controllers\Technician\JobController::class, 'index'])->name('technician.jobs.index');
     Route::get('/technician/jobs/{id}', [\App\Http\Controllers\Technician\JobController::class, 'show'])->name('technician.jobs.show');
     Route::post('/technician/jobs/{id}/report', [\App\Http\Controllers\Technician\JobController::class, 'storeReport'])->name('technician.jobs.storeReport');
+});
+
+// Search routes
+Route::prefix('search')->name('search.')->group(function () {
+    Route::post('/admin', [\App\Http\Controllers\SearchController::class, 'adminSearch'])->name('admin');
+    Route::post('/worker', [\App\Http\Controllers\SearchController::class, 'workerSearch'])->name('worker');
+    Route::post('/client', [\App\Http\Controllers\SearchController::class, 'clientSearch'])->name('client');
+    Route::get('/suggestions', [\App\Http\Controllers\SearchController::class, 'suggestions'])->name('suggestions');
 });

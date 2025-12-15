@@ -2,8 +2,8 @@
 
 @section('title', 'Analytics Dashboard')
 
+
 @section('styles')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         .chart-container {
@@ -247,9 +247,8 @@
                 <div class="flex items-center justify-between relative z-10">
                     <div>
                         <p class="text-blue-100 text-sm font-medium mb-1">Total Users</p>
-                        <p class="text-3xl font-bold mb-2">{{ number_format($stats['total_users']) }}</p>
+                        <p class="text-3xl font-bold mb-2 text-white">{{ number_format($stats['total_users']) }}</p>
                         <div class="trend-indicator trend-up">
-                            <i class="fas fa-arrow-up mr-1"></i>12% increase
                         </div>
                     </div>
                     <div class="stat-icon">
@@ -262,9 +261,8 @@
                 <div class="flex items-center justify-between relative z-10">
                     <div>
                         <p class="text-green-100 text-sm font-medium mb-1">Total Appointments</p>
-                        <p class="text-3xl font-bold mb-2">{{ number_format($stats['total_appointments']) }}</p>
+                        <p class="text-3xl font-bold mb-2 text-white">{{ number_format($stats['total_appointments']) }}</p>
                         <div class="trend-indicator trend-up">
-                            <i class="fas fa-arrow-up mr-1"></i>8% increase
                         </div>
                     </div>
                     <div class="stat-icon">
@@ -277,9 +275,8 @@
                 <div class="flex items-center justify-between relative z-10">
                     <div>
                         <p class="text-purple-100 text-sm font-medium mb-1">Completed Jobs</p>
-                        <p class="text-3xl font-bold mb-2">{{ number_format($stats['completed_appointments']) }}</p>
+                        <p class="text-3xl font-bold mb-2 text-white">{{ number_format($stats['completed_appointments']) }}</p>
                         <div class="trend-indicator trend-up">
-                            <i class="fas fa-arrow-up mr-1"></i>15% increase
                         </div>
                     </div>
                     <div class="stat-icon">
@@ -292,9 +289,8 @@
                 <div class="flex items-center justify-between relative z-10">
                     <div>
                         <p class="text-orange-100 text-sm font-medium mb-1">Total Revenue</p>
-                        <p class="text-3xl font-bold mb-2">${{ number_format($stats['total_revenue'], 2) }}</p>
+                        <p class="text-3xl font-bold mb-2 text-white">${{ number_format($stats['total_revenue'], 2) }}</p>
                         <div class="trend-indicator trend-up">
-                            <i class="fas fa-arrow-up mr-1"></i>23% increase
                         </div>
                     </div>
                     <div class="stat-icon">
@@ -307,9 +303,8 @@
                 <div class="flex items-center justify-between relative z-10">
                     <div>
                         <p class="text-red-100 text-sm font-medium mb-1">Average Rating</p>
-                        <p class="text-3xl font-bold mb-2">{{ number_format($stats['average_rating'], 1) }}/5</p>
+                        <p class="text-3xl font-bold mb-2 text-white">{{ number_format($stats['average_rating'], 1) }}/5</p>
                         <div class="trend-indicator trend-up">
-                            <i class="fas fa-star mr-1"></i>Excellent
                         </div>
                     </div>
                     <div class="stat-icon">
@@ -325,6 +320,7 @@
             <!-- Revenue Trend -->
             <div class="chart-card">
                 <div class="flex items-center justify-between mb-6">
+
 
                     <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
                         <i class="fas fa-chart-line text-blue-600 mr-2"></i>Revenue Trend (12 Months)
@@ -342,6 +338,7 @@
             <!-- Service Type Distribution -->
             <div class="chart-card">
                 <div class="flex items-center justify-between mb-6">
+
 
                     <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
                         <i class="fas fa-chart-pie text-green-600 mr-2"></i>Service Distribution
@@ -363,6 +360,7 @@
             <div class="chart-card">
                 <div class="flex items-center justify-between mb-6">
 
+
                     <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
                         <i class="fas fa-chart-bar text-purple-600 mr-2"></i>Monthly Appointments
                     </h3>
@@ -378,6 +376,7 @@
             <!-- Appointment Status -->
             <div class="chart-card">
                 <div class="flex items-center justify-between mb-6">
+
 
                     <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
                         <i class="fas fa-chart-donut text-orange-600 mr-2"></i>Status Breakdown
@@ -515,89 +514,42 @@
 
 
 
+
+
+
+
 @section('scripts')
-<script src="{{ asset('js/admin-analytics.js') }}"></script>
 <script>
-// Initialize charts with data from server
-document.addEventListener('DOMContentLoaded', function() {
-    // Revenue Trend Chart Data
-    var revenueChart = document.getElementById('revenueChart');
-    if (revenueChart && typeof Chart !== 'undefined') {
-        var revenueData = @json($revenueChart['data'] ?? []);
-        var revenueLabels = @json($revenueChart['labels'] ?? []);
-        
-        new Chart(revenueChart, {
-            type: 'line',
-            data: {
-                labels: revenueLabels,
-                datasets: [{
-                    label: 'Revenue ($)',
-                    data: revenueData,
-                    borderColor: '#3b82f6',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                    borderWidth: 3,
-                    fill: true,
-                    tension: 0.4
-                }]
-            }
-        });
-    }
-
-    // Service Type Chart Data
-    var serviceTypeChart = document.getElementById('serviceTypeChart');
-    if (serviceTypeChart && typeof Chart !== 'undefined') {
-        var serviceTypeLabels = @json($serviceTypeChart['labels'] ?? []);
-        var serviceTypeData = @json($serviceTypeChart['data'] ?? []);
-        
-        new Chart(serviceTypeChart, {
-            type: 'doughnut',
-            data: {
-                labels: serviceTypeLabels,
-                datasets: [{
-                    data: serviceTypeData,
-                    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4']
-                }]
-            }
-        });
-    }
-
-    // Monthly Appointments Chart Data
-    var monthlyChart = document.getElementById('monthlyAppointmentsChart');
-    if (monthlyChart && typeof Chart !== 'undefined') {
-        var monthlyLabels = @json($monthlyAppointments['labels'] ?? []);
-        var monthlyData = @json($monthlyAppointments['data'] ?? []);
-        
-        new Chart(monthlyChart, {
-            type: 'bar',
-            data: {
-                labels: monthlyLabels,
-                datasets: [{
-                    label: 'Appointments',
-                    data: monthlyData,
-                    backgroundColor: '#10b981'
-                }]
-            }
-        });
-    }
-
-    // Status Chart Data
-    var statusChart = document.getElementById('statusChart');
-    if (statusChart && typeof Chart !== 'undefined') {
-        var statusLabels = @json(isset($statusData) ? collect($statusData)->pluck('status') : []);
-        var statusData = @json(isset($statusData) ? collect($statusData)->pluck('count') : []);
-        var statusColors = @json(isset($statusData) ? collect($statusData)->pluck('color') : []);
-        
-        new Chart(statusChart, {
-            type: 'pie',
-            data: {
-                labels: statusLabels,
-                datasets: [{
-                    data: statusData,
-                    backgroundColor: statusColors
-                }]
-            }
-        });
-    }
-});
+    // Debug: Log what data we're passing
+    console.log('PHP Controller Data Debug:');
+    console.log('Revenue Chart Data:', {!! json_encode($revenueChart ?? []) !!});
+    console.log('Service Type Chart Data:', {!! json_encode($serviceTypeChart ?? []) !!});
+    console.log('Monthly Appointments Data:', {!! json_encode($monthlyAppointments ?? []) !!});
+    console.log('Status Data:', {!! json_encode($statusData ?? []) !!});
+    
+    // Pass data to global JavaScript variable with proper error handling and fallbacks
+    window.dashboardAnalyticsData = {
+        revenueChart: {
+            data: {!! json_encode($revenueChart['data'] ?? []) !!},
+            labels: {!! json_encode($revenueChart['labels'] ?? []) !!}
+        },
+        serviceTypeChart: {
+            data: {!! json_encode($serviceTypeChart['data'] ?? []) !!},
+            labels: {!! json_encode($serviceTypeChart['labels'] ?? []) !!}
+        },
+        monthlyAppointments: {
+            data: {!! json_encode($monthlyAppointments['data'] ?? []) !!},
+            labels: {!! json_encode($monthlyAppointments['labels'] ?? []) !!}
+        },
+        statusData: {
+            labels: {!! json_encode(isset($statusData) ? collect($statusData)->pluck('status')->toArray() : []) !!},
+            count: {!! json_encode(isset($statusData) ? collect($statusData)->pluck('count')->toArray() : []) !!},
+            colors: {!! json_encode(isset($statusData) ? collect($statusData)->pluck('color')->toArray() : []) !!}
+        }
+    };
+    
+    console.log('Final Dashboard Data:', window.dashboardAnalyticsData);
 </script>
+
+<script src="{{ asset('js/dashboard-analytics-fixed.js') }}"></script>
 @endsection
